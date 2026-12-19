@@ -16,6 +16,12 @@ Sem banco de dados, sem conta de usuário, sem chaves de API.
 | Drenagem, água e esgoto de 5.570 municípios (rede pluvial, risco de inundação, gasto por habitante, atendimento) | [SINISA 2024](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) | JSON estático em `public/data/snis-2024.json` |
 | Manchetes por cidade e tema | RSS público do Google Notícias | rota `/api/news` do próprio site |
 | Gráfico governança × saneamento (com correlação) | World Bank | calculado no navegador |
+| Globo: 12 indicadores (governança, gasto militar, água, saneamento, PIB, ajuda externa) de 174 países, com comparação entre dois | World Bank | rota `/api/world`, cache de um dia |
+| Contornos dos países | [Natural Earth](https://www.naturalearthdata.com) 1:110m, via `world-atlas` | JSON estático em `public/data/paises.geojson` |
+
+A rota `/api/world` junta os 12 indicadores no servidor (3 consultas por vez, com nova tentativa):
+em paralelo, do navegador, a API do Banco Mundial recusava parte delas, e a resposta de erro vem
+sem CORS.
 
 A rota `/api/news` existe porque o RSS do Google Notícias não envia CORS, o `rss2json` gratuito
 tem limite diário e o GDELT responde 429. Ela só aceita cidades e temas da lista (não é proxy
@@ -31,7 +37,7 @@ npm run lint
 ```
 
 Requer hospedagem com Node (por exemplo Vercel). Não funciona como `output: export` estático
-por causa da rota `/api/news`.
+por causa das rotas `/api/news` e `/api/world`.
 
 ## Dados do SINISA
 
@@ -68,12 +74,15 @@ Commits seguem [Conventional Commits](https://www.conventionalcommits.org) em po
 
 ```
 src/
-  app/            layout, página e rota /api/news
-  components/     hero, tese, explorador, cards e gráficos SVG
-  lib/            cidades, clientes das APIs, SINISA, formatação e estatística
-scripts/          geração dos dados do SINISA
-public/data/      JSON municipal gerado
+  app/            layout, página e rotas /api/news e /api/world
+  components/     hero, tese, globo, explorador, cards e gráficos SVG
+  lib/            cidades, clientes das APIs, mundo, SINISA, formatação e estatística
+scripts/          geração dos dados do SINISA e dos contornos dos países
+public/data/      JSONs gerados (municípios e países)
 ```
+
+O globo usa `react-globe.gl` (three.js), carregado só no navegador e só quando a seção é
+montada. Para regenerar os contornos: `node scripts/build-world.mjs`.
 
 Para incluir uma cidade, acrescente um item em `src/lib/cities.ts` (coordenadas, país em ISO
 alfa-2, idioma e o nome em inglês usado na busca de notícias).

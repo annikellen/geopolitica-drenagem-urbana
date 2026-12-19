@@ -6,6 +6,9 @@ const signed = new Intl.NumberFormat("pt-BR", {
   signDisplay: "exceptZero",
 });
 
+const compact = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
+
+export const fmtCompact = (n: number) => compact.format(n);
 export const fmtPct = (n: number) => `${number.format(n)}%`;
 export const fmtInt = (n: number) => integer.format(n);
 export const fmtMm = (n: number) => `${integer.format(n)} mm`;

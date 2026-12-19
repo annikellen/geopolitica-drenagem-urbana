@@ -19,5 +19,23 @@ export function linearFit(points: Point[]) {
   return { slope, intercept: my - slope * mx, r: sxy / Math.sqrt(sxx * syy) };
 }
 
+/** Parcela do grupo abaixo do valor (empates contam metade), de 0 a 100. */
+export function percentRank(values: number[], value: number) {
+  if (values.length === 0) return null;
+  let below = 0;
+  let equal = 0;
+  for (const v of values) {
+    if (v < value) below += 1;
+    else if (v === value) equal += 1;
+  }
+  return ((below + equal / 2) / values.length) * 100;
+}
+
+export function percentile(values: number[], p: number) {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))];
+}
+
 export const average = (values: number[]) =>
   values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
