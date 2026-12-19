@@ -1,7 +1,8 @@
 const links = [
   { href: "#tese", label: "A tese" },
   { href: "#explorar", label: "Explorar" },
-  { href: "#fontes", label: "Fontes" },
+  { href: "#brasil", label: "Brasil" },
+  { href: "#fontes", label: "Fontes", desktopOnly: true },
 ];
 
 export function Header() {
@@ -19,7 +20,9 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-foreground"
+              className={`transition-colors hover:text-foreground ${
+                "desktopOnly" in link ? "hidden sm:inline" : ""
+              }`}
             >
               {link.label}
             </a>

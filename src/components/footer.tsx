@@ -10,6 +10,11 @@ const sources = [
     text: "Chuva diária dos últimos 12 meses completos, a partir de reanálise climática (ERA5), por coordenada da cidade.",
   },
   {
+    name: "SINISA (Ministério das Cidades)",
+    href: "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa",
+    text: "Drenagem, água e esgoto de 5.570 municípios, ano de referência 2024. Sucessor do SNIS; cada município informa os próprios dados.",
+  },
+  {
     name: "Google Notícias (RSS público)",
     href: "https://news.google.com",
     text: "Manchetes recentes por cidade e tema, atualizadas a cada poucas horas. Os links abrem a matéria no veículo original.",
@@ -23,7 +28,7 @@ export function Footer() {
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
           Fontes e método
         </p>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {sources.map((s) => (
             <div key={s.name}>
               <a
