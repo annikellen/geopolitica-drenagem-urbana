@@ -39,6 +39,17 @@ npm run lint
 Requer hospedagem com Node (por exemplo Vercel). Não funciona como `output: export` estático
 por causa das rotas `/api/news` e `/api/world`.
 
+## Verificação do globo
+
+Com o site rodando (`npm run dev` ou `npm start`), dois scripts conferem os dados que alimentam o globo:
+
+```powershell
+node scripts/verify-world.mjs http://localhost:3100   # 12 indicadores: faixa de valores, cobertura, países de referência
+node scripts/verify-geo.mjs                           # o ponto da câmera de cada um dos 174 países cai dentro dele
+```
+
+Ambos saem com código 1 se algo falhar. Leituras com mais de 10 anos aparecem como "sem dado".
+
 ## Dados do SINISA
 
 O SINISA (sucessor do SNIS) não tem API: publica planilhas Excel em `gov.br/cidades`. O script

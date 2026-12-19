@@ -269,7 +269,7 @@ export function CountryPanel({
 
           <p className="mt-4 text-xs text-muted">
             A barra e o percentil mostram a posição do país entre todos os que têm dado naquele
-            indicador (0 a 100). Fonte: Banco Mundial, último ano disponível de cada um.
+            indicador (0 a 100). Fonte: Banco Mundial, último ano disponível de cada um; leituras com mais de 10 anos aparecem como sem dado.
           </p>
         </>
       )}

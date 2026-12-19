@@ -46,10 +46,21 @@ export function Footer() {
         <p className="mt-12 max-w-3xl text-sm leading-relaxed text-muted">
           Indicadores de governança e saneamento são nacionais e não descrevem
           uma cidade isolada. A correlação exibida não prova causalidade. Não há
-          banco de dados nem conta de usuário: indicadores e chuva vêm direto
-          das APIs públicas, e as manchetes passam por uma rota do próprio site
-          que só repassa o RSS.
+          banco de dados nem conta de usuário: a chuva vem direto da API
+          pública, os indicadores dos países e as manchetes passam por rotas do
+          próprio site que só repassam e guardam a resposta da fonte.
         </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+          <span>Contato e autoria:</span>
+          <a
+            href="https://www.linkedin.com/in/annikellenfs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            LinkedIn: linkedin.com/in/annikellenfs
+          </a>
+        </div>
       </div>
     </footer>
   );
