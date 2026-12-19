@@ -7,13 +7,12 @@ import {
   isLarge,
   METRICS,
   normalize,
-  percentile,
-  percentRank,
   referenceValues,
   type Metric,
   type Municipio,
   type Snis,
 } from "@/lib/snis";
+import { percentile, percentRank } from "@/lib/stats";
 import { useRemote } from "@/lib/use-remote";
 import { Failure, Skeleton } from "./card";
 import { MiniHistogram } from "./mini-histogram";
@@ -131,7 +130,7 @@ export function Brasil() {
     <section id="brasil" className="border-t border-line py-24 sm:py-32">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
-          03 — Brasil, por município
+          04 — Brasil, por município
         </p>
         <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
           Os dados oficiais de <em>5.570 municípios.</em>

@@ -23,7 +23,7 @@ export function Explorer() {
     <section id="explorar" className="border-t border-line py-24 sm:py-32">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
-          02 — Explorar
+          03 — Explorar
         </p>
         <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
           Escolha uma cidade.

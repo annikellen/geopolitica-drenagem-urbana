@@ -2,7 +2,7 @@ const sources = [
   {
     name: "World Bank Open Data",
     href: "https://data.worldbank.org",
-    text: "Saneamento e água seguros, favelas, PIB per capita e indicadores de governança (WGI). Dados por país, última leitura disponível.",
+    text: "Saneamento e água seguros, estresse hídrico, gasto militar, ajuda externa, PIB per capita e indicadores de governança (WGI). Dados por país, última leitura disponível. Contornos: Natural Earth.",
   },
   {
     name: "Open-Meteo",
