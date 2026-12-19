@@ -1,5 +1,6 @@
 import type { Feature, Geometry } from "geojson";
 import { fmtCompact, fmtInt, fmtPct, fmtScore } from "./format";
+import { interiorPoint } from "./geo";
 import { cached, getJson } from "./http";
 import { percentRank } from "./stats";
 
@@ -92,7 +93,7 @@ function portugueseName(iso2: string, fallback: string) {
   }
 }
 
-/** Centro da caixa do maior polígono do país, para a câmera do globo. */
+/** Ponto interno do maior território do país, para a câmera do globo. */
 function centerOf(geometry: Geometry) {
   const polygons =
     geometry.type === "Polygon"
@@ -100,19 +101,11 @@ function centerOf(geometry: Geometry) {
       : geometry.type === "MultiPolygon"
         ? geometry.coordinates
         : [];
-  let best = { area: -1, lat: 0, lng: 0 };
-  for (const polygon of polygons) {
-    const ring = polygon[0];
-    if (!ring?.length) continue;
-    const lngs = ring.map((p) => p[0]);
-    const lats = ring.map((p) => p[1]);
-    const [west, east] = [Math.min(...lngs), Math.max(...lngs)];
-    const [south, north] = [Math.min(...lats), Math.max(...lats)];
-    const area = (east - west) * (north - south);
-    if (area > best.area) best = { area, lat: (south + north) / 2, lng: (west + east) / 2 };
-  }
-  return { lat: best.lat, lng: best.lng };
+  return interiorPoint(polygons);
 }
+
+/** Leituras com mais de 10 anos não entram no globo. */
+const MAX_AGE_YEARS = 10;
 
 export function fetchWorld(): Promise<World> {
   return cached("world", async () => {
@@ -121,6 +114,7 @@ export function fetchWorld(): Promise<World> {
       getJson<Record<IndicatorId, Record<string, [number, number]>>>("/api/world"),
     ]);
 
+    const oldest = new Date().getFullYear() - MAX_AGE_YEARS;
     const byIso = new Map<string, Country>();
     for (const feature of geo.features) {
       const { iso2, nome } = feature.properties;
@@ -137,7 +131,8 @@ export function fetchWorld(): Promise<World> {
     for (const indicator of INDICATORS) {
       for (const [iso2, [value, year]] of Object.entries(values[indicator.id] ?? {})) {
         const country = byIso.get(iso2);
-        if (!country) continue;
+        // Leitura muito velha pintaria o país como se fosse atual: vira "sem dado".
+        if (!country || year < oldest) continue;
         country.values[indicator.id] = { value, year };
         sorted[indicator.id].push(value);
       }
