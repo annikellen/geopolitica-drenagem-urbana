@@ -11,6 +11,7 @@ export const fmtInt = (n: number) => integer.format(n);
 export const fmtMm = (n: number) => `${integer.format(n)} mm`;
 export const fmtScore = (n: number) => signed.format(n);
 export const fmtUsd = (n: number) => `US$ ${integer.format(n)}`;
+export const fmtBrl = (n: number) => `R$ ${n >= 10 ? integer.format(n) : number.format(n)}`;
 
 export function fmtDate(iso: string) {
   return new Date(iso).toLocaleDateString("pt-BR", {
