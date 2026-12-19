@@ -1,6 +1,8 @@
 export type City = {
   id: string;
   name: string;
+  /** Nome usado na busca de notícias (no idioma da edição). */
+  search: string;
   country: string;
   iso2: string;
   lat: number;
@@ -14,6 +16,7 @@ export type City = {
 export const CITIES: City[] = [
   {
     id: "sao-paulo",
+    search: "São Paulo",
     name: "São Paulo",
     country: "Brasil",
     iso2: "BR",
@@ -24,6 +27,7 @@ export const CITIES: City[] = [
   },
   {
     id: "porto-alegre",
+    search: "Porto Alegre",
     name: "Porto Alegre",
     country: "Brasil",
     iso2: "BR",
@@ -34,6 +38,7 @@ export const CITIES: City[] = [
   },
   {
     id: "jacarta",
+    search: "Jakarta",
     name: "Jacarta",
     country: "Indonésia",
     iso2: "ID",
@@ -44,6 +49,7 @@ export const CITIES: City[] = [
   },
   {
     id: "lagos",
+    search: "Lagos",
     name: "Lagos",
     country: "Nigéria",
     iso2: "NG",
@@ -54,6 +60,7 @@ export const CITIES: City[] = [
   },
   {
     id: "mumbai",
+    search: "Mumbai",
     name: "Mumbai",
     country: "Índia",
     iso2: "IN",
@@ -64,6 +71,7 @@ export const CITIES: City[] = [
   },
   {
     id: "daca",
+    search: "Dhaka",
     name: "Daca",
     country: "Bangladesh",
     iso2: "BD",
@@ -74,6 +82,7 @@ export const CITIES: City[] = [
   },
   {
     id: "roterda",
+    search: "Rotterdam",
     name: "Roterdã",
     country: "Países Baixos",
     iso2: "NL",
@@ -84,6 +93,7 @@ export const CITIES: City[] = [
   },
   {
     id: "nova-orleans",
+    search: "New Orleans",
     name: "Nova Orleans",
     country: "Estados Unidos",
     iso2: "US",
@@ -94,6 +104,7 @@ export const CITIES: City[] = [
   },
   {
     id: "toquio",
+    search: "Tokyo",
     name: "Tóquio",
     country: "Japão",
     iso2: "JP",
@@ -104,6 +115,7 @@ export const CITIES: City[] = [
   },
   {
     id: "cairo",
+    search: "Cairo",
     name: "Cairo",
     country: "Egito",
     iso2: "EG",
@@ -114,6 +126,7 @@ export const CITIES: City[] = [
   },
   {
     id: "manila",
+    search: "Manila",
     name: "Manila",
     country: "Filipinas",
     iso2: "PH",
@@ -124,6 +137,7 @@ export const CITIES: City[] = [
   },
   {
     id: "cidade-do-cabo",
+    search: "Cape Town",
     name: "Cidade do Cabo",
     country: "África do Sul",
     iso2: "ZA",
