@@ -1,5 +1,6 @@
 const links = [
-  { href: "#tese", label: "A tese" },
+  { href: "#tese", label: "A tese", desktopOnly: true },
+  { href: "#globo", label: "Globo" },
   { href: "#explorar", label: "Explorar" },
   { href: "#brasil", label: "Brasil" },
   { href: "#fontes", label: "Fontes", desktopOnly: true },
@@ -11,7 +12,7 @@ export function Header() {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="font-mono text-xs uppercase tracking-[0.22em] text-foreground"
+          className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.22em] text-foreground"
         >
           Drenagem <span className="text-accent">×</span> Geo
         </a>
