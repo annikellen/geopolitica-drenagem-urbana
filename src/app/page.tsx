@@ -1,3 +1,4 @@
+import { Brasil } from "@/components/brasil";
 import { Explorer } from "@/components/explorer";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <Thesis />
         <Explorer />
+        <Brasil />
       </main>
       <Footer />
     </>
