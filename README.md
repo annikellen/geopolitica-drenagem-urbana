@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drenagem × Geopolítica
 
-## Getting Started
+> Quem controla a água, governa a cidade.
 
-First, run the development server:
+Site minimalista e responsivo que cruza **drenagem e saneamento urbano** com **geopolítica**:
+escolha uma cidade e veja saneamento, governança, chuva e manchetes do dia.
+Sem banco de dados, sem conta de usuário, sem chaves de API.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## O que tem
+
+| Bloco | Fonte | Como chega |
+| --- | --- | --- |
+| Saneamento e água seguros, favelas, PIB per capita | [World Bank Open Data](https://data.worldbank.org) | direto no navegador |
+| Efetividade do governo e estabilidade política (WGI) | World Bank Open Data | direto no navegador |
+| Chuva mensal, pico em 24 h, dias ≥ 50 mm (12 meses) | [Open-Meteo](https://open-meteo.com) (ERA5) | direto no navegador |
+| Manchetes por cidade e tema | RSS público do Google Notícias | rota `/api/news` do próprio site |
+| Gráfico governança × saneamento (com correlação) | World Bank | calculado no navegador |
+
+A rota `/api/news` existe porque o RSS do Google Notícias não envia CORS, o `rss2json` gratuito
+tem limite diário e o GDELT responde 429. Ela só aceita cidades e temas da lista (não é proxy
+aberto) e cacheia por horas com `use cache`.
+
+## Rodando
+
+```powershell
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de produção
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requer hospedagem com Node (por exemplo Vercel). Não funciona como `output: export` estático
+por causa da rota `/api/news`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fluxo de git
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+main      ← só recebe releases (merge --no-ff de develop), com tag
+develop   ← integração
+feature/* docs/* fix/*  ← uma branch por assunto, mescladas em develop com --no-ff
+```
 
-## Learn More
+Commits seguem [Conventional Commits](https://www.conventionalcommits.org) em português
+(`feat(ui): …`, `fix(news): …`, `docs: …`).
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/            layout, página e rota /api/news
+  components/     hero, tese, explorador, cards e gráficos SVG
+  lib/            cidades, clientes das APIs, formatação e estatística
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Para incluir uma cidade, acrescente um item em `src/lib/cities.ts` (coordenadas, país em ISO
+alfa-2, idioma e o nome em inglês usado na busca de notícias).
 
-## Deploy on Vercel
+## Limites conhecidos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Indicadores de governança e saneamento são **nacionais**, não da cidade.
+- A correlação não prova causalidade: renda e história institucional pesam nos dois eixos.
+- O Banco Mundial não publica saneamento seguro para alguns países (ex.: Indonésia); o site
+  mostra "sem dado" em vez de estimar.
+- A busca de notícias herda a relevância do Google, então pode trazer ruído.
