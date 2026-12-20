@@ -13,8 +13,9 @@ Sem banco de dados, sem conta de usuário, sem chaves de API.
 | Saneamento e água seguros, favelas, PIB per capita | [World Bank Open Data](https://data.worldbank.org) | direto no navegador |
 | Efetividade do governo e estabilidade política (WGI) | World Bank Open Data | direto no navegador |
 | Chuva mensal, pico em 24 h, dias ≥ 50 mm (12 meses) | [Open-Meteo](https://open-meteo.com) (ERA5) | direto no navegador |
-| Drenagem, água e esgoto de 5.570 municípios (rede pluvial, risco de inundação, gasto por habitante, atendimento) | [SINISA 2024](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) | JSON estático em `public/data/snis-2024.json` |
-| Manchetes por cidade e tema | RSS público do Google Notícias | rota `/api/news` do próprio site |
+| Drenagem, água e esgoto de 5.570 municípios (rede pluvial, risco de inundação, gasto por habitante, atendimento) | [SINISA 2024](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) | JSON estático em `public/data/snis-2024.json`, mostrado no painel do globo quando o país é o Brasil |
+| Manchetes por cidade ou por país (`?city=` / `?country=`) e tema | RSS público do Google Notícias | rota `/api/news` do próprio site |
+| Texto de geopolítica e drenagem de 15 países | escrito à mão em `src/lib/country-notes.ts`; os demais recebem uma leitura automática dos indicadores | no código |
 | Gráfico governança × saneamento (com correlação) | World Bank | calculado no navegador |
 | Globo: 12 indicadores (governança, gasto militar, água, saneamento, PIB, ajuda externa) de 174 países, com comparação entre dois | World Bank | rota `/api/world`, cache de um dia |
 | Contornos dos países | [Natural Earth](https://www.naturalearthdata.com) 1:110m, via `world-atlas` | JSON estático em `public/data/paises.geojson` |

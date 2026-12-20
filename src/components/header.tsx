@@ -1,8 +1,7 @@
 const links = [
-  { href: "#tese", label: "A tese", desktopOnly: true },
   { href: "#globo", label: "Globo" },
-  { href: "#explorar", label: "Explorar" },
-  { href: "#brasil", label: "Brasil" },
+  { href: "#tese", label: "A tese", desktopOnly: true },
+  { href: "#explorar", label: "Cidades" },
   { href: "#fontes", label: "Fontes", desktopOnly: true },
 ];
 

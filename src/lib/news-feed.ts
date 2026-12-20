@@ -67,6 +67,14 @@ function parse(xml: string): Article[] {
   return articles;
 }
 
+async function fetchFeed(name: string, lang: "pt" | "en", topic: Topic) {
+  const query = `"${name}" ${TERMS[lang][topic]}`;
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${EDITION[lang]}`;
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`Google Notícias respondeu ${response.status}.`);
+  return parse(await response.text());
+}
+
 /** Busca e interpreta o RSS do Google Notícias; o resultado fica em cache por horas. */
 export async function loadNews(cityId: string, topic: Topic): Promise<Article[]> {
   "use cache";
@@ -74,10 +82,47 @@ export async function loadNews(cityId: string, topic: Topic): Promise<Article[]>
 
   const city = CITIES.find((c) => c.id === cityId);
   if (!city) throw new Error("Cidade desconhecida.");
+  return fetchFeed(city.search, city.lang, topic);
+}
 
-  const query = `"${city.search}" ${TERMS[city.lang][topic]}`;
-  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${EDITION[city.lang]}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error(`Google Notícias respondeu ${response.status}.`);
-  return parse(await response.text());
+const PORTUGUESE = new Set(["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"]);
+
+// Nomes que o Intl devolve de um jeito que quase não aparece em manchetes.
+const ENGLISH_NAME: Record<string, string> = {
+  TR: "Turkey",
+  CD: "DR Congo",
+  CG: "Republic of the Congo",
+  MM: "Myanmar",
+  CI: "Ivory Coast",
+  PS: "Palestinian territories",
+  CZ: "Czech Republic",
+  MK: "North Macedonia",
+};
+
+/** Nome do país usado na busca, ou null se o código não for um país reconhecido. */
+export function newsNameFor(iso2: string) {
+  if (!/^[A-Z]{2}$/.test(iso2)) return null;
+  const lang = PORTUGUESE.has(iso2) ? "pt" : "en";
+  try {
+    const names = new Intl.DisplayNames([lang === "pt" ? "pt-BR" : "en"], {
+      type: "region",
+      fallback: "none",
+    });
+    const raw = names.of(iso2);
+    if (!raw || raw === iso2 || /unknown|desconhecid/i.test(raw)) return null;
+    const name = lang === "en" ? (ENGLISH_NAME[iso2] ?? raw) : raw;
+    return { name: name.replace(/\s*\(.*\)$/, ""), lang } as const;
+  } catch {
+    return null;
+  }
+}
+
+/** Manchetes de um país: o código só vira o nome do país na busca, não há texto livre. */
+export async function loadCountryNews(iso2: string, topic: Topic): Promise<Article[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const target = newsNameFor(iso2);
+  if (!target) throw new Error("País desconhecido.");
+  return fetchFeed(target.name, target.lang, topic);
 }

@@ -21,7 +21,7 @@ export function Thesis() {
     <section id="tese" className="border-t border-line py-24 sm:py-32">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
-          01 — A tese
+          02 — A tese
         </p>
         <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">
           Drenagem é o lugar onde o poder público <em>aparece ou falha.</em>
