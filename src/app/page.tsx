@@ -1,4 +1,3 @@
-import { Brasil } from "@/components/brasil";
 import { Explorer } from "@/components/explorer";
 import { Footer } from "@/components/footer";
 import { Globo } from "@/components/globo";
@@ -12,10 +11,9 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <Thesis />
         <Globo />
+        <Thesis />
         <Explorer />
-        <Brasil />
       </main>
       <Footer />
     </>

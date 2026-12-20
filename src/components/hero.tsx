@@ -43,10 +43,10 @@ export function Hero() {
           style={{ animationDelay: "0.45s" }}
         >
           <a
-            href="#explorar"
+            href="#globo"
             className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-[#04110f] transition-transform hover:-translate-y-0.5"
           >
-            Explorar cidades
+            Abrir o globo
           </a>
           <a
             href="#tese"

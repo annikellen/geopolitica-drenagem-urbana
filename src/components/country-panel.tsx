@@ -1,6 +1,9 @@
 "use client";
 
 import { CITIES } from "@/lib/cities";
+import { BrasilMunicipios } from "./brasil";
+import { CountryContext } from "./country-context";
+import { CountryNews } from "./country-news";
 import { COLOR_A, COLOR_B } from "@/lib/ramp";
 import {
   GROUPS,
@@ -239,7 +242,20 @@ export function CountryPanel({
             </p>
           )}
 
-          <div className="mt-6">
+          <div className="mt-6 space-y-8">
+            <CountryContext world={world} country={countryA} color={COLOR_A} showName={!!countryB} />
+            {countryB && (
+              <CountryContext world={world} country={countryB} color={COLOR_B} showName />
+            )}
+          </div>
+
+          {(countryA.iso2 === "BR" || countryB?.iso2 === "BR") && (
+            <div className="mt-6">
+              <BrasilMunicipios />
+            </div>
+          )}
+
+          <div className="mt-8 border-t border-line pt-6">
             {GROUPS.map((group) => (
               <div key={group.id} className="mb-6 last:mb-0">
                 <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -250,6 +266,13 @@ export function CountryPanel({
                 ))}
               </div>
             ))}
+          </div>
+
+          <div className="mt-2 border-t border-line pt-6">
+            <CountryNews
+              key={`${countryA.iso2}-${countryB?.iso2 ?? ""}`}
+              countries={countryB ? [countryA, countryB] : [countryA]}
+            />
           </div>
 
           {[countryA, countryB].some((c) => c && cities(c.iso2).length > 0) && (

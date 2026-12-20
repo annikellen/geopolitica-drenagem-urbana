@@ -203,15 +203,16 @@ export function Globo() {
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
-          02 — O mundo, por país
+          01 — O mundo, por país
         </p>
         <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">
           Gire o globo. Escolha um país. Compare com outro.
         </h2>
         <p className="mt-5 max-w-2xl text-muted">
           Cada país é pintado pela sua posição entre os demais em um indicador.
-          Clique para abrir o retrato de governança, água e economia, e depois
-          compare com um segundo país.
+          Clique para ler o contexto geopolítico, o sistema de drenagem, os
+          números de governança, água e economia e as notícias, e depois compare
+          com um segundo país.
         </p>
         {near ? <GloboBody /> : <div aria-hidden className="mt-10 h-[760px]" />}
       </div>
