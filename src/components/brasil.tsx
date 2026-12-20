@@ -76,18 +76,18 @@ function Details({ city, snis }: { city: Municipio; snis: Snis }) {
 
   return (
     <>
-      <div className="mt-10 max-w-3xl">
+      <div className="mt-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{city.uf}</p>
-        <h3 className="mt-3 font-display text-5xl leading-none sm:text-7xl">{city.nome}</h3>
-        <p className="mt-5 text-muted">
+        <h5 className="mt-2 font-display text-4xl leading-none">{city.nome}</h5>
+        <p className="mt-3 text-sm text-muted">
           {city.pop !== null && `${fmtInt(city.pop)} habitantes · `}
           comparado com {isLarge(city) ? "as grandes cidades (100 mil habitantes ou mais)" : "os municípios menores (menos de 100 mil)"}
         </p>
       </div>
       {groups.map((group) => (
-        <div key={group.id} className="mt-10">
-          <h4 className="mb-4 text-sm font-medium">{group.title}</h4>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div key={group.id} className="mt-6">
+          <h4 className="mb-3 text-sm font-medium">{group.title}</h4>
+          <div className="grid gap-3 sm:grid-cols-2">
             {METRICS.filter((m) => m.group === group.id).map((m) => (
               <Tile key={m.key} metric={m} city={city} list={snis.list} />
             ))}
@@ -98,7 +98,8 @@ function Details({ city, snis }: { city: Municipio; snis: Snis }) {
   );
 }
 
-export function Brasil() {
+/** Bloco do painel do globo quando o país escolhido é o Brasil. */
+export function BrasilMunicipios() {
   const [attempt, setAttempt] = useState(0);
   const [code, setCode] = useState("3550308");
   const [query, setQuery] = useState("");
@@ -127,20 +128,16 @@ export function Brasil() {
   }
 
   return (
-    <section id="brasil" className="border-t border-line py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
-          04 — Brasil, por município
+    <div className="mt-2 rounded-xl border border-accent/30 bg-accent/[0.04] p-4 sm:p-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+          Drenagem no Brasil, por município
         </p>
-        <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
-          Os dados oficiais de <em>5.570 municípios.</em>
-        </h2>
-        <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-          Do SINISA, o sucessor do SNIS: quanto cada município tem de rede de drenagem, quanta gente
-          sofre com enchentes, quanto gasta por habitante e como vai o saneamento.
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          Único país com dado oficial de drenagem pluvial neste site: o SINISA, sucessor do SNIS,
+          traz rede, risco de enchente, gasto e saneamento de 5.570 municípios.
         </p>
 
-        <div className="relative mt-10 max-w-md">
+        <div className="relative mt-5">
           <label htmlFor="busca-municipio" className="sr-only">
             Buscar município
           </label>
@@ -218,13 +215,12 @@ export function Brasil() {
         )}
         {snis && city && <Details city={city} snis={snis} />}
 
-        <p className="mt-12 max-w-3xl text-xs leading-relaxed text-muted">
+        <p className="mt-6 text-xs leading-relaxed text-muted">
           Fonte: SINISA, ano de referência {snis?.ano ?? 2024}, Ministério das Cidades. Cada
           município informa os próprios dados, então quem não respondeu aparece como &ldquo;sem
           dado&rdquo;, e isso não significa zero. Percentuais acima de 100% foram descartados como
           erro de preenchimento. A comparação é feita dentro do grupo de tamanho do município.
         </p>
-      </div>
-    </section>
+    </div>
   );
 }
